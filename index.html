@@ -1,124 +1,86 @@
-html
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ISBN 定価検索 — 楽天ブックス</title>
+<title>ISBN 定価検索 — 楽天ブックス (新API対応)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Noto+Sans+JP:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f5f0e6;
-    --bg-soft: #ebe3d3;
-    --ink: #1a1814;
-    --ink-soft: #4a453d;
-    --ink-fade: #8a8278;
-    --line: #d4c9b3;
-    --line-soft: #e3dac6;
-    --accent: #b8332a;
-    --accent-dim: #8a2620;
-    --success: #5a7c4f;
-    --warn: #b87333;
+    --bg: #f5f0e6; --bg-soft: #ebe3d3;
+    --ink: #1a1814; --ink-soft: #4a453d; --ink-fade: #8a8278;
+    --line: #d4c9b3; --line-soft: #e3dac6;
+    --accent: #b8332a; --accent-dim: #8a2620;
+    --success: #5a7c4f; --warn: #b87333;
     --paper: #fdfaf3;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
-    background: var(--bg);
-    color: var(--ink);
-    font-family: 'Noto Sans JP', sans-serif;
-    line-height: 1.6;
-    min-height: 100vh;
+    background: var(--bg); color: var(--ink);
+    font-family: 'Noto Sans JP', sans-serif; line-height: 1.6; min-height: 100vh;
     background-image: radial-gradient(circle at 1px 1px, rgba(26,24,20,0.04) 1px, transparent 0);
     background-size: 24px 24px;
   }
   .container { max-width: 1280px; margin: 0 auto; padding: 48px 32px 96px; }
 
-  /* HEADER */
   header {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    gap: 32px;
-    align-items: end;
-    padding-bottom: 32px;
-    margin-bottom: 32px;
-    border-bottom: 2px solid var(--ink);
-    position: relative;
+    display: grid; grid-template-columns: auto 1fr auto; gap: 32px; align-items: end;
+    padding-bottom: 32px; margin-bottom: 32px; border-bottom: 2px solid var(--ink); position: relative;
   }
-  header::after {
-    content: ''; position: absolute; left: 0; right: 0; bottom: -7px;
-    height: 1px; background: var(--ink);
-  }
+  header::after { content: ''; position: absolute; left: 0; right: 0; bottom: -7px; height: 1px; background: var(--ink); }
   .logo-mark {
-    width: 64px; height: 64px;
-    background: var(--accent);
+    width: 64px; height: 64px; background: var(--accent);
     display: flex; align-items: center; justify-content: center;
-    color: var(--paper);
-    font-family: 'Shippori Mincho', serif;
-    font-weight: 800; font-size: 28px;
-    transform: rotate(-3deg);
-    box-shadow: 3px 3px 0 var(--ink);
+    color: var(--paper); font-family: 'Shippori Mincho', serif; font-weight: 800; font-size: 28px;
+    transform: rotate(-3deg); box-shadow: 3px 3px 0 var(--ink);
   }
-  .title-block h1 {
-    font-family: 'Shippori Mincho', serif;
-    font-size: 42px; font-weight: 800;
-    letter-spacing: -0.01em; line-height: 1.1;
-  }
+  .title-block h1 { font-family: 'Shippori Mincho', serif; font-size: 42px; font-weight: 800; line-height: 1.1; }
   .title-block .sub { margin-top: 6px; color: var(--ink-soft); font-size: 14px; letter-spacing: 0.05em; }
-  .meta-tag {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px; color: var(--ink-soft);
-    text-align: right; line-height: 1.7;
-  }
+  .meta-tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-soft); text-align: right; line-height: 1.7; }
   .meta-tag .dot { color: var(--accent); }
 
-  /* APP ID PANEL */
-  .appid-panel {
-    background: var(--paper);
-    border: 1px solid var(--line);
-    padding: 24px 28px;
-    margin-bottom: 24px;
+  /* runtime warning */
+  .runtime-warning {
+    background: var(--warn); color: var(--paper);
+    padding: 16px 24px; margin-bottom: 24px;
+    font-family: 'JetBrains Mono', monospace; font-size: 13px;
+    border-left: 4px solid var(--ink);
   }
-  .appid-panel.warning { border-color: var(--accent); background: #fdf4f3; }
-  .appid-row {
-    display: grid;
-    grid-template-columns: 200px 1fr auto;
-    gap: 20px;
-    align-items: center;
-  }
-  .appid-label {
-    font-family: 'Shippori Mincho', serif;
-    font-weight: 700; font-size: 15px;
-  }
-  .appid-label .num { color: var(--accent); font-family: 'JetBrains Mono', monospace; margin-right: 8px; font-size: 13px; }
-  .appid-help {
-    font-size: 12px; color: var(--ink-soft);
-    margin-top: 10px;
-    font-family: 'JetBrains Mono', monospace;
-  }
-  .appid-help a { color: var(--accent); text-decoration: none; border-bottom: 1px dotted var(--accent); }
-  .appid-status {
-    display: inline-block;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    padding: 4px 10px;
-    background: var(--ink);
-    color: var(--paper);
-    margin-top: 8px;
-  }
-  .appid-status.ok { background: var(--success); }
-  .appid-status.bad { background: var(--accent); }
+  .runtime-warning strong { font-family: 'Shippori Mincho', serif; font-size: 15px; }
+  .runtime-warning .detail { margin-top: 6px; opacity: 0.9; font-size: 12px; line-height: 1.6; }
 
-  /* UPLOAD */
+  /* credentials panel */
+  .creds-panel {
+    background: var(--paper); border: 1px solid var(--line);
+    padding: 24px 28px; margin-bottom: 24px;
+  }
+  .creds-title {
+    font-family: 'Shippori Mincho', serif; font-weight: 700; font-size: 15px;
+    margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line-soft);
+  }
+  .creds-title .num { color: var(--accent); font-family: 'JetBrains Mono', monospace; margin-right: 8px; font-size: 13px; }
+  .creds-row {
+    display: grid; grid-template-columns: 180px 1fr auto;
+    gap: 16px; align-items: center; margin-bottom: 12px;
+  }
+  .creds-row:last-child { margin-bottom: 0; }
+  .creds-row label { font-size: 13px; font-weight: 500; }
+  .creds-row .hint { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-soft); }
+  .creds-help { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line-soft); font-size: 12px; color: var(--ink-soft); font-family: 'JetBrains Mono', monospace; }
+  .creds-help a { color: var(--accent); text-decoration: none; border-bottom: 1px dotted var(--accent); }
+
+  .field-status {
+    display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    padding: 3px 8px; background: var(--ink-fade); color: var(--paper); min-width: 80px; text-align: center;
+  }
+  .field-status.ok { background: var(--success); }
+  .field-status.bad { background: var(--accent); }
+
   .upload-zone {
-    border: 2px dashed var(--ink);
-    background: var(--paper);
-    padding: 56px 32px;
-    text-align: center;
-    cursor: pointer;
-    transition: all 0.2s ease;
+    border: 2px dashed var(--ink); background: var(--paper);
+    padding: 56px 32px; text-align: center; cursor: pointer; transition: all 0.2s ease;
   }
   .upload-zone:hover, .upload-zone.dragging { background: var(--bg-soft); border-color: var(--accent); }
   .upload-zone .icon { font-family: 'Shippori Mincho', serif; font-size: 44px; color: var(--accent); margin-bottom: 14px; display: block; }
@@ -126,68 +88,35 @@ html
   .upload-zone .secondary { color: var(--ink-soft); font-size: 13px; }
   .upload-zone input { display: none; }
 
-  .secondary-actions {
-    margin-top: 16px;
-    display: flex;
-    justify-content: center;
-    gap: 16px;
-  }
+  .secondary-actions { margin-top: 16px; display: flex; justify-content: center; gap: 16px; }
   .link-btn {
     background: none; border: none; cursor: pointer;
-    color: var(--ink-soft); font-size: 13px;
-    font-family: 'Noto Sans JP', sans-serif;
-    border-bottom: 1px dotted var(--ink-soft);
-    padding-bottom: 2px;
+    color: var(--ink-soft); font-size: 13px; font-family: 'Noto Sans JP', sans-serif;
+    border-bottom: 1px dotted var(--ink-soft); padding-bottom: 2px;
   }
   .link-btn:hover { color: var(--accent); border-color: var(--accent); }
 
-  /* CONFIG */
-  .config-panel {
-    background: var(--paper);
-    border: 1px solid var(--line);
-    padding: 32px;
-  }
-  .config-row {
-    display: grid;
-    grid-template-columns: 200px 1fr auto;
-    gap: 24px;
-    align-items: center;
-  }
+  .config-panel { background: var(--paper); border: 1px solid var(--line); padding: 32px; }
+  .config-row { display: grid; grid-template-columns: 200px 1fr auto; gap: 24px; align-items: center; }
   .config-row + .config-row { margin-top: 16px; }
-  .config-row label {
-    font-family: 'Shippori Mincho', serif;
-    font-weight: 700; font-size: 16px;
-  }
+  .config-row label { font-family: 'Shippori Mincho', serif; font-weight: 700; font-size: 16px; }
   .config-row label .num { color: var(--accent); font-family: 'JetBrains Mono', monospace; margin-right: 8px; font-size: 13px; }
 
   select, input[type="text"], input[type="password"] {
-    width: 100%;
-    padding: 12px 14px;
-    border: 1px solid var(--ink);
-    background: var(--paper);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 14px;
-    color: var(--ink);
+    width: 100%; padding: 12px 14px;
+    border: 1px solid var(--ink); background: var(--paper);
+    font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--ink);
     border-radius: 0;
   }
   select:focus, input[type="text"]:focus, input[type="password"]:focus {
-    outline: none; border-color: var(--accent);
-    box-shadow: 2px 2px 0 var(--accent);
+    outline: none; border-color: var(--accent); box-shadow: 2px 2px 0 var(--accent);
   }
 
-  /* BUTTONS */
   .btn {
-    padding: 14px 28px;
-    background: var(--ink);
-    color: var(--paper);
-    border: none;
-    font-family: 'Shippori Mincho', serif;
-    font-weight: 700; font-size: 15px;
-    letter-spacing: 0.05em;
-    cursor: pointer;
-    transition: all 0.15s ease;
-    box-shadow: 3px 3px 0 var(--accent);
-    white-space: nowrap;
+    padding: 14px 28px; background: var(--ink); color: var(--paper); border: none;
+    font-family: 'Shippori Mincho', serif; font-weight: 700; font-size: 15px;
+    letter-spacing: 0.05em; cursor: pointer; transition: all 0.15s ease;
+    box-shadow: 3px 3px 0 var(--accent); white-space: nowrap;
   }
   .btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--accent); }
   .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--accent); }
@@ -197,139 +126,56 @@ html
   .btn.accent { background: var(--accent); box-shadow: 3px 3px 0 var(--ink); }
   .btn.small { padding: 8px 16px; font-size: 13px; box-shadow: 2px 2px 0 var(--accent); }
 
-  /* PROGRESS */
-  .progress-panel {
-    background: var(--paper);
-    border: 1px solid var(--line);
-    padding: 28px 32px;
-  }
-  .progress-header {
-    display: flex; justify-content: space-between; align-items: baseline;
-    margin-bottom: 16px;
-  }
+  .progress-panel { background: var(--paper); border: 1px solid var(--line); padding: 28px 32px; }
+  .progress-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; }
   .progress-header .label { font-family: 'Shippori Mincho', serif; font-weight: 700; font-size: 18px; }
   .progress-header .count { font-family: 'JetBrains Mono', monospace; color: var(--ink-soft); font-size: 14px; }
   .progress-header .count .num { color: var(--accent); font-weight: 500; }
 
-  .progress-bar {
-    height: 12px;
-    background: var(--bg-soft);
-    border: 1px solid var(--ink);
-    position: relative;
-    overflow: hidden;
-  }
+  .progress-bar { height: 12px; background: var(--bg-soft); border: 1px solid var(--ink); position: relative; overflow: hidden; }
   .progress-fill {
-    height: 100%;
+    height: 100%; width: 0%;
     background: repeating-linear-gradient(45deg, var(--accent), var(--accent) 8px, var(--accent-dim) 8px, var(--accent-dim) 16px);
-    width: 0%;
     transition: width 0.3s ease;
   }
-  .progress-meta {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    margin-top: 16px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-  }
+  .progress-meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
   .progress-meta > div { background: var(--bg-soft); padding: 10px 12px; }
   .progress-meta .meta-label { color: var(--ink-soft); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 2px; }
   .progress-meta .meta-value { font-size: 14px; font-weight: 500; }
   .progress-meta .meta-value.ok { color: var(--success); }
   .progress-meta .meta-value.miss { color: var(--accent); }
+  .progress-status { margin-top: 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-soft); min-height: 18px; word-break: break-all; }
+  .progress-controls { display: flex; gap: 12px; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line-soft); }
 
-  .progress-status {
-    margin-top: 12px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    color: var(--ink-soft);
-    min-height: 18px;
-  }
-
-  .progress-controls {
-    display: flex;
-    gap: 12px;
-    margin-top: 20px;
-    padding-top: 20px;
-    border-top: 1px solid var(--line-soft);
-  }
-
-  /* STATS */
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    margin-top: 24px;
-    border: 1px solid var(--ink);
-    background: var(--paper);
-  }
-  .stat-cell {
-    padding: 24px;
-    border-right: 1px solid var(--line);
-  }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 24px; border: 1px solid var(--ink); background: var(--paper); }
+  .stat-cell { padding: 24px; border-right: 1px solid var(--line); }
   .stat-cell:last-child { border-right: none; }
   .stat-cell .label { font-size: 11px; color: var(--ink-soft); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
-  .stat-cell .value {
-    font-family: 'Shippori Mincho', serif;
-    font-size: 32px; font-weight: 700; line-height: 1;
-  }
+  .stat-cell .value { font-family: 'Shippori Mincho', serif; font-size: 32px; font-weight: 700; line-height: 1; }
   .stat-cell .value .unit { font-size: 14px; color: var(--ink-soft); font-weight: 400; margin-left: 4px; }
   .stat-cell.accent .value { color: var(--accent); }
   .stat-cell.warn .value { color: var(--warn); }
 
-  /* RESULTS */
   .results-section { margin-top: 40px; }
-  .results-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 16px;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-  .results-header h2 {
-    font-family: 'Shippori Mincho', serif;
-    font-size: 28px; font-weight: 800;
-  }
+  .results-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 16px; flex-wrap: wrap; }
+  .results-header h2 { font-family: 'Shippori Mincho', serif; font-size: 28px; font-weight: 800; }
   .results-header h2::before { content: '— '; color: var(--accent); }
-  .results-controls {
-    display: flex; gap: 12px; align-items: center;
-    flex: 1; justify-content: flex-end;
-  }
+  .results-controls { display: flex; gap: 12px; align-items: center; flex: 1; justify-content: flex-end; }
   .results-controls input[type="text"] { max-width: 280px; }
 
   .filter-pills { display: flex; gap: 8px; margin-bottom: 16px; }
   .filter-pills button {
-    padding: 6px 14px;
-    background: transparent;
-    border: 1px solid var(--line);
-    color: var(--ink-soft);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    cursor: pointer;
-    transition: all 0.15s;
+    padding: 6px 14px; background: transparent; border: 1px solid var(--line);
+    color: var(--ink-soft); font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    cursor: pointer; transition: all 0.15s;
   }
   .filter-pills button:hover { border-color: var(--ink); color: var(--ink); }
   .filter-pills button.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 
-  .table-wrapper {
-    background: var(--paper);
-    border: 1px solid var(--ink);
-    overflow-x: auto;
-    max-height: 70vh;
-    overflow-y: auto;
-  }
+  .table-wrapper { background: var(--paper); border: 1px solid var(--ink); overflow-x: auto; max-height: 70vh; overflow-y: auto; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  thead {
-    position: sticky; top: 0; z-index: 1;
-    background: var(--ink); color: var(--paper);
-  }
-  th {
-    padding: 14px 12px;
-    text-align: left;
-    font-family: 'Shippori Mincho', serif;
-    font-weight: 700; font-size: 13px;
-    cursor: pointer; user-select: none; white-space: nowrap;
-  }
+  thead { position: sticky; top: 0; z-index: 1; background: var(--ink); color: var(--paper); }
+  th { padding: 14px 12px; text-align: left; font-family: 'Shippori Mincho', serif; font-weight: 700; font-size: 13px; cursor: pointer; user-select: none; white-space: nowrap; }
   th:hover { background: var(--accent-dim); }
   th .arrow { margin-left: 4px; color: var(--accent); opacity: 0; font-size: 10px; }
   th.sort-asc .arrow, th.sort-desc .arrow { opacity: 1; }
@@ -346,44 +192,25 @@ html
   .pub-cell { color: var(--ink-soft); white-space: nowrap; }
   .date-cell { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-soft); white-space: nowrap; }
 
-  .status-badge {
-    display: inline-block;
-    padding: 2px 8px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px; font-weight: 500;
-    letter-spacing: 0.05em;
-  }
+  .status-badge { display: inline-block; padding: 2px 8px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 500; letter-spacing: 0.05em; }
   .status-badge.ok { background: var(--success); color: var(--paper); }
   .status-badge.miss { background: var(--accent); color: var(--paper); }
-  .status-badge.skip { background: var(--ink-fade); color: var(--paper); }
-
   .hidden { display: none !important; }
   .helper-text { color: var(--ink-soft); font-size: 12px; font-family: 'JetBrains Mono', monospace; }
 
-  .footer-note {
-    margin-top: 64px;
-    padding-top: 24px;
-    border-top: 1px solid var(--line);
-    color: var(--ink-fade);
-    font-size: 12px;
-    font-family: 'JetBrains Mono', monospace;
-    text-align: center;
+  .test-area {
+    background: var(--bg-soft); border: 1px dashed var(--ink-soft);
+    padding: 16px 20px; margin-bottom: 24px; font-family: 'JetBrains Mono', monospace; font-size: 13px;
   }
-  .footer-note a {
-    color: var(--ink-soft);
-    text-decoration: none;
-    border-bottom: 1px solid var(--line);
-  }
+  .test-area .test-label { font-family: 'Shippori Mincho', serif; font-weight: 700; font-size: 14px; margin-bottom: 8px; }
+  .test-result { margin-top: 10px; padding: 10px; background: var(--paper); border: 1px solid var(--line); font-size: 12px; word-break: break-all; }
+  .test-result.ok { border-color: var(--success); }
+  .test-result.bad { border-color: var(--accent); }
 
-  /* warning bar */
-  .warn-bar {
-    background: var(--warn);
-    color: var(--paper);
-    padding: 10px 20px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    margin-bottom: 16px;
-  }
+  .footer-note { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--ink-fade); font-size: 12px; font-family: 'JetBrains Mono', monospace; text-align: center; }
+  .footer-note a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid var(--line); }
+
+  .warn-bar { background: var(--warn); color: var(--paper); padding: 10px 20px; font-family: 'JetBrains Mono', monospace; font-size: 12px; margin-bottom: 16px; }
   .warn-bar strong { font-family: 'Shippori Mincho', serif; }
 
   @media (max-width: 768px) {
@@ -391,7 +218,7 @@ html
     header { grid-template-columns: auto 1fr; gap: 16px; }
     .meta-tag { display: none; }
     .title-block h1 { font-size: 28px; }
-    .config-row, .appid-row { grid-template-columns: 1fr; }
+    .config-row, .creds-row { grid-template-columns: 1fr; }
     .stats-grid, .progress-meta { grid-template-columns: repeat(2, 1fr); }
     .stat-cell { border-bottom: 1px solid var(--line); }
     .stat-cell:nth-child(odd) { border-right: 1px solid var(--line); }
@@ -405,29 +232,52 @@ html
     <div class="logo-mark">定</div>
     <div class="title-block">
       <h1>ISBN 定価検索</h1>
-      <div class="sub">楽天ブックス書籍検索 API から定価を含む書誌情報を取得</div>
+      <div class="sub">楽天ブックスAPI (2026年新仕様) で書籍情報を一括取得</div>
     </div>
     <div class="meta-tag">
-      <span class="dot">●</span> Rakuten Books API<br>
-      1 req / sec · outOfStockFlag=1
+      <span class="dot">●</span> openapi.rakuten.co.jp<br>
+      v2026 · 1 req / sec
     </div>
   </header>
 
-  <!-- APP ID PANEL (always visible) -->
-  <div class="appid-panel" id="appidPanel">
-    <div class="appid-row">
-      <div class="appid-label"><span class="num">00</span>アプリID</div>
-      <div>
-        <input type="text" id="appIdInput" placeholder="楽天ウェブサービスのアプリID（数字20桁）">
-        <div class="appid-help">
-          未取得の方は
-          <a href="https://webservice.rakuten.co.jp/" target="_blank">楽天ウェブサービス</a>
-          にログイン → 右上「アプリID発行」から発行（無料・即時）
-        </div>
-      </div>
-      <div>
-        <span class="appid-status" id="appIdStatus">未入力</span>
-      </div>
+  <!-- runtime check warning -->
+  <div id="runtimeWarning" class="runtime-warning hidden">
+    <strong>⚠ ローカルファイルから開いています</strong>
+    <div class="detail">
+      新しい楽天APIは Referer ヘッダーを必要とするため、<code>file://</code> から開くと弾かれる可能性があります。<br>
+      <strong>GitHub Pages</strong> (https://bssystemsmain-creator.github.io/comic-price-tool2/) からアクセスしてください。<br>
+      また、楽天アプリ設定の「許可ドメイン」に <code>bssystemsmain-creator.github.io</code> が登録されていることをご確認ください。
+    </div>
+  </div>
+
+  <!-- credentials -->
+  <div class="creds-panel">
+    <div class="creds-title"><span class="num">00</span>楽天APIの認証情報</div>
+
+    <div class="creds-row">
+      <label>アプリケーションID</label>
+      <input type="text" id="appIdInput" placeholder="UUID形式 (例: 8ee13879-1e97-4397-830b-a9c87304e8c7)">
+      <span class="field-status" id="appIdStatus">未入力</span>
+    </div>
+
+    <div class="creds-row">
+      <label>アクセスキー</label>
+      <input type="password" id="accessKeyInput" placeholder="pk_ で始まる文字列">
+      <span class="field-status" id="accessKeyStatus">未入力</span>
+    </div>
+
+    <div class="creds-row">
+      <label style="font-size: 12px; color: var(--ink-soft);">テスト接続</label>
+      <div class="helper-text">「テスト」を押すと9784088901640（呪術廻戦 0巻）で疎通確認します。</div>
+      <button class="btn small" id="testBtn">テスト</button>
+    </div>
+    <div id="testResultArea" class="hidden">
+      <div class="test-result" id="testResult"></div>
+    </div>
+
+    <div class="creds-help">
+      認証情報は <a href="https://webservice.rakuten.co.jp/app/list" target="_blank">楽天ウェブサービス → アプリ一覧</a> で確認できます。<br>
+      アクセスキーはローカルブラウザ内のみで使用され、外部に送信されません。
     </div>
   </div>
 
@@ -478,28 +328,13 @@ html
         <span class="count"><span class="num" id="progressNum">0</span> / <span id="progressTotal">0</span></span>
       </div>
       <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-
       <div class="progress-meta">
-        <div>
-          <div class="meta-label">取得成功</div>
-          <div class="meta-value ok" id="metaFound">0</div>
-        </div>
-        <div>
-          <div class="meta-label">未取得</div>
-          <div class="meta-value miss" id="metaMissing">0</div>
-        </div>
-        <div>
-          <div class="meta-label">経過時間</div>
-          <div class="meta-value" id="metaElapsed">00:00</div>
-        </div>
-        <div>
-          <div class="meta-label">残り時間 (目安)</div>
-          <div class="meta-value" id="metaEta">--:--</div>
-        </div>
+        <div><div class="meta-label">取得成功</div><div class="meta-value ok" id="metaFound">0</div></div>
+        <div><div class="meta-label">未取得</div><div class="meta-value miss" id="metaMissing">0</div></div>
+        <div><div class="meta-label">経過時間</div><div class="meta-value" id="metaElapsed">00:00</div></div>
+        <div><div class="meta-label">残り時間 (目安)</div><div class="meta-value" id="metaEta">--:--</div></div>
       </div>
-
       <div class="progress-status" id="progressStatus">準備中…</div>
-
       <div class="progress-controls">
         <button class="btn ghost" id="pauseBtn">一時停止</button>
         <button class="btn ghost" id="partialDownloadBtn">途中結果をダウンロード</button>
@@ -511,22 +346,10 @@ html
   <!-- Step 4: Results -->
   <section id="step-results" class="hidden">
     <div class="stats-grid">
-      <div class="stat-cell">
-        <div class="label">総数</div>
-        <div class="value" id="statTotal">0<span class="unit">件</span></div>
-      </div>
-      <div class="stat-cell accent">
-        <div class="label">取得成功</div>
-        <div class="value" id="statFound">0<span class="unit">件</span></div>
-      </div>
-      <div class="stat-cell warn">
-        <div class="label">未取得</div>
-        <div class="value" id="statMissing">0<span class="unit">件</span></div>
-      </div>
-      <div class="stat-cell">
-        <div class="label">定価合計</div>
-        <div class="value" id="statSum">¥0</div>
-      </div>
+      <div class="stat-cell"><div class="label">総数</div><div class="value" id="statTotal">0<span class="unit">件</span></div></div>
+      <div class="stat-cell accent"><div class="label">取得成功</div><div class="value" id="statFound">0<span class="unit">件</span></div></div>
+      <div class="stat-cell warn"><div class="label">未取得</div><div class="value" id="statMissing">0<span class="unit">件</span></div></div>
+      <div class="stat-cell"><div class="label">定価合計</div><div class="value" id="statSum">¥0</div></div>
     </div>
 
     <div class="results-section">
@@ -538,13 +361,11 @@ html
           <button class="btn" id="newSearchBtn">新しく開始</button>
         </div>
       </div>
-
       <div class="filter-pills">
         <button class="active" data-filter="all">すべて</button>
         <button data-filter="found">取得成功のみ</button>
         <button data-filter="missing">未取得のみ</button>
       </div>
-
       <div class="table-wrapper">
         <table id="resultsTable">
           <thead>
@@ -565,36 +386,29 @@ html
   </section>
 
   <div class="footer-note">
-    Powered by <a href="https://webservice.rakuten.co.jp/" target="_blank">楽天ウェブサービス</a> · 商品情報は楽天ブックスから提供
+    Powered by <a href="https://webservice.rakuten.co.jp/" target="_blank">楽天ウェブサービス</a> · 新API仕様 (2026年2月10日〜) 対応
   </div>
 </div>
 
 <script>
 /* ============================================================
-   ISBN COMIC PRICE LOOKUP - Rakuten Books API
+   ISBN COMIC PRICE LOOKUP - Rakuten Books API (2026 spec)
+   Endpoint: openapi.rakuten.co.jp
+   Required: applicationId (UUID) + accessKey (pk_...)
    ============================================================ */
 
-const RAKUTEN_ENDPOINT = 'https://app.rakuten.co.jp/services/api/BooksBook/Search/20170404';
-const REQUEST_INTERVAL_MS = 1100;       // 1.1 sec - safe margin over 1 req/sec
-const RETRY_429_WAIT_MS = 5000;          // wait 5 sec on 429
+const RAKUTEN_ENDPOINT = 'https://openapi.rakuten.co.jp/services/api/BooksBook/Search/20170404';
+const REQUEST_INTERVAL_MS = 1100;
+const RETRY_429_WAIT_MS = 5000;
 const MAX_RETRIES = 3;
+const TEST_ISBN = '9784088901640'; // 呪術廻戦 0巻
 
 const state = {
-  rows: [],
-  headers: [],
-  isbnColumn: 0,
-  results: [],          // {isbn, found, title, author, publisher, pubdate, price, status}
-  resumeMap: null,      // Map of isbn -> existing result (from resume CSV)
-  sortKey: null,
-  sortDir: 'asc',
-  filter: 'all',
-  // processing state
-  isRunning: false,
-  isPaused: false,
-  isStopping: false,
-  startTime: null,
-  totalToProcess: 0,
-  processedCount: 0,
+  rows: [], headers: [], isbnColumn: 0,
+  results: [], resumeMap: null,
+  sortKey: null, sortDir: 'asc', filter: 'all',
+  isRunning: false, isPaused: false, isStopping: false,
+  startTime: null, totalToProcess: 0, processedCount: 0,
 };
 
 /* ---------- File / CSV ---------------------------------------------------- */
@@ -658,16 +472,28 @@ function detectIsbnColumn(headers, rows) {
   return max === 0 ? 0 : counts.indexOf(max);
 }
 
-/* ---------- Rakuten API --------------------------------------------------- */
-async function fetchOne(isbn, appId, retries = 0) {
-  const url = `${RAKUTEN_ENDPOINT}?format=json&formatVersion=2&isbn=${isbn}&applicationId=${encodeURIComponent(appId)}&outOfStockFlag=1`;
+/* ---------- Rakuten API (new 2026 spec) ---------------------------------- */
+function buildRequestUrl(isbn, appId, accessKey) {
+  const params = new URLSearchParams({
+    format: 'json',
+    formatVersion: '2',
+    isbn: isbn,
+    applicationId: appId,
+    accessKey: accessKey,
+    outOfStockFlag: '1',
+  });
+  return `${RAKUTEN_ENDPOINT}?${params.toString()}`;
+}
+
+async function fetchOne(isbn, appId, accessKey, retries = 0) {
+  const url = buildRequestUrl(isbn, appId, accessKey);
   let res;
   try {
-    res = await fetch(url);
+    res = await fetch(url, { method: 'GET' });
   } catch (err) {
     if (retries < MAX_RETRIES) {
       await sleep(2000);
-      return fetchOne(isbn, appId, retries + 1);
+      return fetchOne(isbn, appId, accessKey, retries + 1);
     }
     return { error: 'network', message: err.message };
   }
@@ -676,30 +502,31 @@ async function fetchOne(isbn, appId, retries = 0) {
     if (retries < MAX_RETRIES) {
       setStatus(`レート制限 (429) — ${RETRY_429_WAIT_MS/1000}秒待機して再試行…`);
       await sleep(RETRY_429_WAIT_MS);
-      return fetchOne(isbn, appId, retries + 1);
+      return fetchOne(isbn, appId, accessKey, retries + 1);
     }
     return { error: 'rate_limit', message: '429 too many requests' };
   }
 
-  if (res.status === 400) {
-    const data = await res.json().catch(() => ({}));
-    return { error: 'bad_request', message: data.error_description || 'bad request', data };
+  let data;
+  try {
+    data = await res.json();
+  } catch (err) {
+    return { error: 'parse_error', message: 'HTTP ' + res.status + ' (response not JSON)' };
   }
 
   if (!res.ok) {
-    return { error: 'http_' + res.status, message: 'HTTP ' + res.status };
+    const msg = data.error_description || data.error || ('HTTP ' + res.status);
+    return { error: data.error || ('http_' + res.status), message: msg };
   }
-
-  const data = await res.json();
   if (data.error) {
     return { error: data.error, message: data.error_description || data.error };
   }
 
   const items = data.Items || [];
-  if (items.length === 0) {
-    return { found: false };
-  }
-  const item = items[0]; // formatVersion=2: flat object
+  if (items.length === 0) return { found: false };
+
+  // formatVersion=2: items are flat objects
+  const item = items[0];
   return {
     found: true,
     title: item.title || '',
@@ -714,10 +541,8 @@ async function fetchOne(isbn, appId, retries = 0) {
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 
 /* ---------- Main Processing Loop ----------------------------------------- */
-async function runLookup(isbns, appId) {
-  state.isRunning = true;
-  state.isPaused = false;
-  state.isStopping = false;
+async function runLookup(isbns, appId, accessKey) {
+  state.isRunning = true; state.isPaused = false; state.isStopping = false;
   state.startTime = Date.now();
   state.totalToProcess = isbns.length;
   state.processedCount = 0;
@@ -726,38 +551,46 @@ async function runLookup(isbns, appId) {
   document.getElementById('progressTotal').textContent = isbns.length.toLocaleString();
   document.getElementById('progressLabel').textContent = '取得中';
 
-  // Start ticker for elapsed/ETA updates
   const ticker = setInterval(updateTimeDisplay, 1000);
+  let consecutiveAuthErrors = 0;
 
   for (let i = 0; i < isbns.length; i++) {
     if (state.isStopping) break;
-
-    // Pause handling
-    while (state.isPaused && !state.isStopping) {
-      await sleep(200);
-    }
+    while (state.isPaused && !state.isStopping) await sleep(200);
     if (state.isStopping) break;
 
     const isbn = isbns[i];
     setStatus(`[${i + 1}/${isbns.length}] ${isbn} を検索中…`);
 
     const reqStart = Date.now();
-    const result = await fetchOne(isbn, appId);
+    const result = await fetchOne(isbn, appId, accessKey);
     const elapsed = Date.now() - reqStart;
 
     let row;
     if (result.error) {
       row = { isbn, found: false, status: 'error', errorMsg: result.message,
               title: '', author: '', publisher: '', pubdate: '', price: null };
-      // hard stop on bad app id
-      if (result.error === 'wrong_parameter' || (result.message && /app[_\s]?id/i.test(result.message))) {
-        setStatus(`エラー: アプリIDが正しくありません — 中止します`);
-        state.results.push(row);
-        state.processedCount++;
-        updateProgress();
-        break;
+
+      // Detect fatal auth/config issues — bail out
+      const errStr = (result.error + ' ' + result.message).toLowerCase();
+      if (errStr.includes('wrong_parameter') || errStr.includes('applicationid') ||
+          errStr.includes('accesskey') || errStr.includes('access_key') ||
+          errStr.includes('referer') || errStr.includes('unauthorized') ||
+          errStr.includes('forbidden')) {
+        consecutiveAuthErrors++;
+        if (consecutiveAuthErrors >= 3) {
+          setStatus(`認証エラーが続いたため中止: ${result.message}`);
+          state.results.push(row);
+          state.processedCount++;
+          updateProgress();
+          alert(`認証エラーで中止しました:\n${result.message}\n\n以下を確認してください:\n• アプリID/アクセスキーが正しいか\n• 楽天アプリ設定の「許可ドメイン」に現在のドメインが入っているか\n• GitHub Pages 上で動かしているか（file:// は不可）`);
+          break;
+        }
+      } else {
+        consecutiveAuthErrors = 0;
       }
     } else if (result.found) {
+      consecutiveAuthErrors = 0;
       row = {
         isbn, found: true, status: 'ok',
         title: result.title, author: result.author,
@@ -765,6 +598,7 @@ async function runLookup(isbns, appId) {
         price: result.price,
       };
     } else {
+      consecutiveAuthErrors = 0;
       row = { isbn, found: false, status: 'notfound',
               title: '', author: '', publisher: '', pubdate: '', price: null };
     }
@@ -772,7 +606,6 @@ async function runLookup(isbns, appId) {
     state.processedCount++;
     updateProgress();
 
-    // Wait remainder of interval (only if more to come)
     if (i < isbns.length - 1 && !state.isStopping) {
       const wait = REQUEST_INTERVAL_MS - elapsed;
       if (wait > 0) await sleep(wait);
@@ -803,8 +636,7 @@ function updateTimeDisplay() {
   const total = state.totalToProcess;
   if (done > 0 && done < total) {
     const perItem = elapsedMs / done;
-    const remaining = (total - done) * perItem;
-    document.getElementById('metaEta').textContent = formatDuration(remaining);
+    document.getElementById('metaEta').textContent = formatDuration((total - done) * perItem);
   } else if (done >= total) {
     document.getElementById('metaEta').textContent = '完了';
   }
@@ -819,9 +651,7 @@ function formatDuration(ms) {
   return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
 }
 
-function setStatus(msg) {
-  document.getElementById('progressStatus').textContent = msg;
-}
+function setStatus(msg) { document.getElementById('progressStatus').textContent = msg; }
 
 /* ---------- Display ------------------------------------------------------- */
 function showStep(step) {
@@ -848,30 +678,26 @@ function renderTable() {
   let rows = [...state.results];
   if (state.filter === 'found') rows = rows.filter(r => r.found);
   else if (state.filter === 'missing') rows = rows.filter(r => !r.found);
-  if (search) {
-    rows = rows.filter(r =>
-      (r.isbn + ' ' + r.title + ' ' + r.author + ' ' + r.publisher).toLowerCase().includes(search)
-    );
-  }
+  if (search) rows = rows.filter(r => (r.isbn + ' ' + r.title + ' ' + r.author + ' ' + r.publisher).toLowerCase().includes(search));
+
   if (state.sortKey) {
     const k = state.sortKey;
     rows.sort((a, b) => {
       let va = a[k], vb = b[k];
       if (k === 'status') { va = a.found ? 1 : 0; vb = b.found ? 1 : 0; }
       if (k === 'price') { va = va ?? -1; vb = vb ?? -1; }
-      if (va == null) va = '';
-      if (vb == null) vb = '';
+      if (va == null) va = ''; if (vb == null) vb = '';
       if (typeof va === 'number' && typeof vb === 'number') return state.sortDir === 'asc' ? va - vb : vb - va;
       return state.sortDir === 'asc' ? String(va).localeCompare(String(vb), 'ja') : String(vb).localeCompare(String(va), 'ja');
     });
   }
+
   tbody.innerHTML = '';
   const frag = document.createDocumentFragment();
   for (const r of rows) {
     const tr = document.createElement('tr');
     if (!r.found) tr.className = 'not-found';
-    const badge = r.found
-      ? '<span class="status-badge ok">OK</span>'
+    const badge = r.found ? '<span class="status-badge ok">OK</span>'
       : (r.status === 'error' ? `<span class="status-badge miss" title="${escapeHtml(r.errorMsg || '')}">エラー</span>` : '<span class="status-badge miss">未取得</span>');
     tr.innerHTML = `
       <td>${badge}</td>
@@ -894,14 +720,14 @@ function escapeHtml(s) {
 
 /* ---------- CSV Download -------------------------------------------------- */
 function buildCSV(rows) {
-  const headers = ['ISBN', '状態', 'タイトル', '著者', '出版社', '発売日', '定価'];
+  const headers = ['ISBN', '状態', 'タイトル', '著者', '出版社', '発売日', '定価', 'エラー'];
   const lines = [headers.join(',')];
   for (const r of rows) {
     const status = r.found ? '取得成功' : (r.status === 'error' ? 'エラー' : '未取得');
     const cells = [
       r.isbn, status,
       r.title || '', r.author || '', r.publisher || '', r.pubdate || '',
-      r.price ?? '',
+      r.price ?? '', r.errorMsg || '',
     ].map(v => {
       const s = String(v ?? '');
       return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
@@ -922,41 +748,89 @@ function downloadCSV(rows, prefix = 'isbn-prices') {
   URL.revokeObjectURL(url);
 }
 
-/* ---------- App ID Handling ----------------------------------------------- */
-function getAppId() {
-  return document.getElementById('appIdInput').value.trim();
-}
+/* ---------- Credential validation ---------------------------------------- */
+function getAppId() { return document.getElementById('appIdInput').value.trim(); }
+function getAccessKey() { return document.getElementById('accessKeyInput').value.trim(); }
 
 function validateAppIdShape(id) {
-  // Rakuten app IDs are typically ~20 digits
-  return /^\d{15,25}$/.test(id);
+  // UUID format (8-4-4-4-12) or legacy digits
+  return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id) || /^\d{15,25}$/.test(id);
+}
+function validateAccessKeyShape(key) {
+  return /^pk_[A-Za-z0-9_-]{20,}$/.test(key);
 }
 
 function updateAppIdStatus() {
   const id = getAppId();
   const el = document.getElementById('appIdStatus');
-  if (!id) { el.textContent = '未入力'; el.className = 'appid-status'; }
-  else if (!validateAppIdShape(id)) { el.textContent = '形式が正しくない可能性'; el.className = 'appid-status bad'; }
-  else { el.textContent = '形式OK'; el.className = 'appid-status ok'; }
+  if (!id) { el.textContent = '未入力'; el.className = 'field-status'; }
+  else if (!validateAppIdShape(id)) { el.textContent = '形式不正'; el.className = 'field-status bad'; }
+  else { el.textContent = 'UUID形式OK'; el.className = 'field-status ok'; }
+}
+function updateAccessKeyStatus() {
+  const key = getAccessKey();
+  const el = document.getElementById('accessKeyStatus');
+  if (!key) { el.textContent = '未入力'; el.className = 'field-status'; }
+  else if (!validateAccessKeyShape(key)) { el.textContent = '形式不正'; el.className = 'field-status bad'; }
+  else { el.textContent = '形式OK'; el.className = 'field-status ok'; }
 }
 
 document.getElementById('appIdInput').addEventListener('input', updateAppIdStatus);
+document.getElementById('accessKeyInput').addEventListener('input', updateAccessKeyStatus);
+
+/* ---------- Test connection ---------------------------------------------- */
+document.getElementById('testBtn').addEventListener('click', async () => {
+  const appId = getAppId();
+  const accessKey = getAccessKey();
+  const area = document.getElementById('testResultArea');
+  const out = document.getElementById('testResult');
+  area.classList.remove('hidden');
+
+  if (!appId || !accessKey) {
+    out.className = 'test-result bad';
+    out.textContent = 'アプリIDとアクセスキーを入力してください。';
+    return;
+  }
+
+  out.className = 'test-result';
+  out.textContent = '接続中…';
+
+  const result = await fetchOne(TEST_ISBN, appId, accessKey);
+  if (result.error) {
+    out.className = 'test-result bad';
+    out.innerHTML = `<strong>✗ エラー:</strong> ${escapeHtml(result.error)}<br>${escapeHtml(result.message || '')}<br><br>` +
+      `<strong>確認事項:</strong><br>` +
+      `• 現在のドメイン: <code>${escapeHtml(location.hostname || 'file://')}</code><br>` +
+      `• このドメインが楽天アプリ設定の「許可ドメイン」に登録されているか<br>` +
+      `• アクセスキーが正しいか (pk_ で始まる)<br>` +
+      `• <code>file://</code> から開いている場合は GitHub Pages 経由で開く`;
+  } else if (result.found) {
+    out.className = 'test-result ok';
+    out.innerHTML = `<strong>✓ 成功!</strong><br>` +
+      `タイトル: ${escapeHtml(result.title)}<br>` +
+      `著者: ${escapeHtml(result.author)}<br>` +
+      `出版社: ${escapeHtml(result.publisher)}<br>` +
+      `発売日: ${escapeHtml(result.pubdate)}<br>` +
+      `定価: ¥${result.price ? result.price.toLocaleString() : '取得不可'}`;
+  } else {
+    out.className = 'test-result bad';
+    out.textContent = 'ヒットしませんでした。APIには接続できているようです。';
+  }
+});
 
 /* ---------- Resume Handling ----------------------------------------------- */
 async function handleResumeFile(file) {
   const text = await readFile(file);
   const rows = parseCSV(text);
   if (rows.length === 0) { alert('CSVが空です。'); return; }
-  // Expect format from buildCSV: ISBN, 状態, タイトル, 著者, 出版社, 発売日, 定価
   const header = rows[0];
   const isbnIdx = header.findIndex(h => /isbn/i.test(h));
   const statusIdx = header.findIndex(h => /状態/.test(h));
   const titleIdx = header.findIndex(h => /タイトル|title/i.test(h));
   const authorIdx = header.findIndex(h => /著者|author/i.test(h));
   const pubIdx = header.findIndex(h => /出版社|publisher/i.test(h));
-  const dateIdx = header.findIndex(h => /発売日|date|salesDate|pubdate/i.test(h));
+  const dateIdx = header.findIndex(h => /発売日|date/i.test(h));
   const priceIdx = header.findIndex(h => /定価|price/i.test(h));
-
   if (isbnIdx < 0) { alert('ISBN列が見つかりません。'); return; }
 
   const map = new Map();
@@ -964,11 +838,11 @@ async function handleResumeFile(file) {
     const isbn = normalizeISBN(row[isbnIdx]);
     if (!isbn) continue;
     const status = statusIdx >= 0 ? row[statusIdx] : '';
-    const isFound = status === '取得成功' || (titleIdx >= 0 && row[titleIdx]);
+    // Only skip if successfully fetched — re-try errors and not-founds
+    const isOk = status === '取得成功';
+    if (!isOk) continue;
     map.set(isbn, {
-      isbn,
-      found: !!isFound,
-      status: isFound ? 'ok' : 'notfound',
+      isbn, found: true, status: 'ok',
       title: titleIdx >= 0 ? row[titleIdx] : '',
       author: authorIdx >= 0 ? row[authorIdx] : '',
       publisher: pubIdx >= 0 ? row[pubIdx] : '',
@@ -977,7 +851,7 @@ async function handleResumeFile(file) {
     });
   }
   state.resumeMap = map;
-  alert(`前回の結果を読み込みました: ${map.size}件\n次にISBNリストCSVを選んでください。取得済みISBNはスキップされます。`);
+  alert(`前回の取得成功分: ${map.size}件 を読み込みました。\n次にISBNリストCSVを選んでください。エラー/未取得分は再試行されます。`);
 }
 
 /* ---------- Event Wiring -------------------------------------------------- */
@@ -1024,45 +898,41 @@ function updatePreview() {
   const col = parseInt(document.getElementById('columnSelect').value, 10);
   state.isbnColumn = col;
   const isbns = [...new Set(state.rows.map(r => normalizeISBN(r[col])).filter(Boolean))];
-  const total = state.rows.length;
-
   let skipCount = 0;
-  if (state.resumeMap) {
-    skipCount = isbns.filter(isbn => state.resumeMap.has(isbn)).length;
-  }
+  if (state.resumeMap) skipCount = isbns.filter(isbn => state.resumeMap.has(isbn)).length;
   const toProcess = isbns.length - skipCount;
-  const etaSec = toProcess * (REQUEST_INTERVAL_MS / 1000);
-  const etaStr = formatDuration(etaSec * 1000);
-
+  const etaStr = formatDuration(toProcess * REQUEST_INTERVAL_MS);
   document.getElementById('previewStats').innerHTML =
-    `読み込み: <strong style="color:var(--ink);">${total.toLocaleString()}</strong> 行 / ` +
-    `有効ISBN: <strong style="color:var(--ink);">${isbns.length.toLocaleString()}</strong> 件 (重複除外) / ` +
+    `読み込み: <strong style="color:var(--ink);">${state.rows.length.toLocaleString()}</strong> 行 / ` +
+    `有効ISBN: <strong style="color:var(--ink);">${isbns.length.toLocaleString()}</strong> 件 / ` +
     `処理対象: <strong style="color:var(--accent);">${toProcess.toLocaleString()}</strong> 件 / ` +
     `所要: <strong>${etaStr}</strong>`;
-
   const notice = document.getElementById('resumeNotice');
   if (state.resumeMap && skipCount > 0) {
     notice.classList.remove('hidden');
     document.getElementById('resumeText').textContent =
-      `前回の結果から ${skipCount.toLocaleString()} 件はスキップされます（残り ${toProcess.toLocaleString()} 件を取得）`;
-  } else {
-    notice.classList.add('hidden');
-  }
+      `前回の取得成功分 ${skipCount.toLocaleString()} 件はスキップされます（残り ${toProcess.toLocaleString()} 件を取得）`;
+  } else notice.classList.add('hidden');
 }
 
 document.getElementById('columnSelect').addEventListener('change', updatePreview);
 
 document.getElementById('startBtn').addEventListener('click', () => {
   const appId = getAppId();
+  const accessKey = getAccessKey();
   if (!appId) { alert('アプリIDを入力してください。'); document.getElementById('appIdInput').focus(); return; }
+  if (!accessKey) { alert('アクセスキーを入力してください。'); document.getElementById('accessKeyInput').focus(); return; }
   if (!validateAppIdShape(appId)) {
     if (!confirm('アプリIDの形式が一般的でないようです。続行しますか？')) return;
   }
+  if (!validateAccessKeyShape(accessKey)) {
+    if (!confirm('アクセスキーの形式が一般的でないようです（通常 pk_ で始まる）。続行しますか？')) return;
+  }
+
   const col = state.isbnColumn;
   let isbns = [...new Set(state.rows.map(r => normalizeISBN(r[col])).filter(Boolean))];
   if (isbns.length === 0) { alert('有効なISBNが見つかりませんでした。'); return; }
 
-  // Apply resume: pre-fill state.results with already-resolved, then process the rest
   state.results = [];
   if (state.resumeMap) {
     const remaining = [];
@@ -1072,24 +942,18 @@ document.getElementById('startBtn').addEventListener('click', () => {
     }
     isbns = remaining;
   }
-
-  if (isbns.length === 0) {
-    // Everything was in resume — go straight to results
-    showResults();
-    return;
-  }
+  if (isbns.length === 0) { showResults(); return; }
 
   if (isbns.length > 500) {
     const mins = Math.ceil(isbns.length * REQUEST_INTERVAL_MS / 1000 / 60);
-    if (!confirm(`${isbns.length.toLocaleString()} 件を取得します（約 ${mins} 分）。\n途中で「途中結果をダウンロード」できます。開始しますか？`)) return;
+    if (!confirm(`${isbns.length.toLocaleString()} 件を取得します（約 ${mins} 分）。\nまず「テスト」ボタンで疎通確認するのを強く推奨します。\n開始しますか？`)) return;
   }
 
-  runLookup(isbns, appId);
+  runLookup(isbns, appId, accessKey);
 });
 
 document.getElementById('resetBtn').addEventListener('click', () => {
-  state.rows = []; state.headers = [];
-  fileInput.value = '';
+  state.rows = []; state.headers = []; fileInput.value = '';
   showStep('upload');
 });
 
@@ -1106,8 +970,7 @@ document.getElementById('partialDownloadBtn').addEventListener('click', () => {
 
 document.getElementById('stopBtn').addEventListener('click', () => {
   if (confirm('処理を中止します。これまでの結果は表示されます。よろしいですか？')) {
-    state.isStopping = true;
-    state.isPaused = false;
+    state.isStopping = true; state.isPaused = false;
   }
 });
 
@@ -1140,8 +1003,13 @@ document.querySelectorAll('#resultsTable th').forEach(th => {
   });
 });
 
-// Initial state
+// Show runtime warning if running from file://
+if (location.protocol === 'file:') {
+  document.getElementById('runtimeWarning').classList.remove('hidden');
+}
+
 updateAppIdStatus();
+updateAccessKeyStatus();
 </script>
 
 </body>
